@@ -1,0 +1,39 @@
+{
+  "name": "modesy",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node init && ts-node src/index.ts",
+    "dev": "node init && ts-node src/index.ts",
+    "build": "node init && tsc",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "help": "ts-node src/index.ts --help",
+    "cli": "ts-node src/cli-simple.ts",
+    "cli:build": "tsc",
+    "cli:dev": "ts-node src/cli-simple.ts"
+  },
+  "keywords": [],
+  "author": "Kudah Ndhlovu",
+  "license": "MIT",
+  "description": "Multi-language code generator that creates models, controllers, repositories, and views from SQL schema definitions across 12+ programming languages",
+  "dependencies": {
+    "@oclif/core": "^4.5.3",
+    "@oclif/plugin-help": "^6.2.33",
+    "@oclif/plugin-version": "^2.2.33",
+    "@types/winston": "^2.4.4",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
+    "ts-node": "^10.9.2",
+    "winston": "^2.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "typescript": "^5.9.2"
+  },
+  "bin": {
+    "modesy": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

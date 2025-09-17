@@ -1,0 +1,44 @@
+{
+  "name": "modesy",
+  "version": "1.0.0",
+  "description": "Multi-language code generator that creates models, controllers, repositories, and views from SQL schema definitions across 12+ programming languages",
+  "author": "Kudah Ndhlovu",
+  "license": "MIT",
+  "main": "dist/cli.js",
+  "bin": {
+    "modesy": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "oclif.manifest.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/cli.ts",
+    "postpack": "rm -f oclif.manifest.json",
+    "prepack": "oclif manifest && oclif readme",
+    "version": "oclif readme && git add README.md"
+  },
+  "dependencies": {
+    "@oclif/core": "^4.5.3",
+    "@oclif/plugin-help": "^6.2.33",
+    "@oclif/plugin-version": "^2.2.33",
+    "winston": "^2.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "oclif": {
+    "commands": "./dist/commands",
+    "bin": "modesy",
+    "plugins": [
+      "@oclif/plugin-help",
+      "@oclif/plugin-version"
+    ]
+  }
+}

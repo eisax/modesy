@@ -1,0 +1,1 @@
+{"name": "Test Project", "version": "1.0.0", "languages": ["dart"], "features": {"validation": true, "relations": false, "permissions": false, "uiHints": true, "apiEndpoints": true, "seedData": true, "businessLogic": false, "localization": false}, "locales": ["en"], "roles": ["admin", "user"], "tables": []}

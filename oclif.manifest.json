@@ -1,0 +1,14 @@
+{
+  "commands": "./dist/commands",
+  "bin": "modesy",
+  "hooks": {
+    "init": [],
+    "command_not_found": []
+  },
+  "topics": {},
+  "plugins": [
+    "@oclif/plugin-help",
+    "@oclif/plugin-version"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,431 @@
+{
+  "name": "E-commerce Platform",
+  "version": "1.0.0",
+  "description": "A comprehensive e-commerce platform with user management, product catalog, and order processing",
+  "author": "Modesy Code Generator",
+  "languages": ["dart", "typescript", "javascript", "kotlin", "swift", "java", "csharp", "rust", "go", "php", "ruby", "python"],
+  "features": {
+    "validation": true,
+    "relations": true,
+    "permissions": true,
+    "uiHints": true,
+    "apiEndpoints": true,
+    "seedData": true,
+    "businessLogic": true,
+    "localization": true
+  },
+  "locales": ["en", "es", "fr", "de"],
+  "roles": ["admin", "manager", "user", "guest"],
+  "tables": [
+    {
+      "name": "users",
+      "displayName": "Users",
+      "description": "User accounts and authentication",
+      "roles": ["admin", "manager"],
+      "permissions": {
+        "read": ["admin", "manager", "user"],
+        "write": ["admin", "manager"],
+        "delete": ["admin"]
+      },
+      "api": {
+        "baseUrl": "/api/v1",
+        "endpoints": {
+          "list": "/users",
+          "create": "/users",
+          "read": "/users/{id}",
+          "update": "/users/{id}",
+          "delete": "/users/{id}",
+          "search": "/users/search"
+        },
+        "pagination": {
+          "defaultLimit": 20,
+          "maxLimit": 100
+        }
+      },
+      "ui": {
+        "icon": "person",
+        "color": "blue",
+        "order": 1,
+        "group": "User Management",
+        "showInMenu": true
+      },
+      "fields": {
+        "id": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "text",
+            "label": "User ID",
+            "readonly": true,
+            "hidden": true
+          }
+        },
+        "email": {
+          "validation": {
+            "required": true,
+            "email": true,
+            "maxLength": 255
+          },
+          "ui": {
+            "type": "email",
+            "label": "Email Address",
+            "placeholder": "Enter your email",
+            "helpText": "We'll never share your email with anyone else",
+            "order": 1
+          },
+          "i18n": {
+            "en": {
+              "label": "Email Address",
+              "placeholder": "Enter your email"
+            },
+            "es": {
+              "label": "Dirección de Correo",
+              "placeholder": "Ingresa tu correo"
+            }
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "internet.email"
+          }
+        },
+        "first_name": {
+          "validation": {
+            "required": true,
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "ui": {
+            "type": "text",
+            "label": "First Name",
+            "placeholder": "Enter your first name",
+            "order": 2
+          },
+          "i18n": {
+            "en": {
+              "label": "First Name",
+              "placeholder": "Enter your first name"
+            },
+            "es": {
+              "label": "Nombre",
+              "placeholder": "Ingresa tu nombre"
+            }
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "name.firstName"
+          }
+        },
+        "last_name": {
+          "validation": {
+            "required": true,
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "ui": {
+            "type": "text",
+            "label": "Last Name",
+            "placeholder": "Enter your last name",
+            "order": 3
+          },
+          "i18n": {
+            "en": {
+              "label": "Last Name",
+              "placeholder": "Enter your last name"
+            },
+            "es": {
+              "label": "Apellido",
+              "placeholder": "Ingresa tu apellido"
+            }
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "name.lastName"
+          }
+        },
+        "phone": {
+          "validation": {
+            "required": false,
+            "phone": true
+          },
+          "ui": {
+            "type": "phone",
+            "label": "Phone Number",
+            "placeholder": "+1 (555) 123-4567",
+            "order": 4
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "phone.phoneNumber"
+          }
+        },
+        "role": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "select",
+            "label": "User Role",
+            "options": [
+              {"value": "admin", "label": "Administrator"},
+              {"value": "manager", "label": "Manager"},
+              {"value": "user", "label": "User"},
+              {"value": "guest", "label": "Guest"}
+            ],
+            "order": 5
+          },
+          "seed": {
+            "type": "random",
+            "value": "user"
+          }
+        },
+        "is_active": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "checkbox",
+            "label": "Active User",
+            "order": 6
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "datatype.boolean"
+          }
+        },
+        "created_at": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "datetime",
+            "label": "Created At",
+            "readonly": true,
+            "hidden": true
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "date.past"
+          }
+        },
+        "updated_at": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "datetime",
+            "label": "Updated At",
+            "readonly": true,
+            "hidden": true
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "date.recent"
+          }
+        }
+      },
+      "seed": {
+        "count": 50,
+        "enabled": true
+      }
+    },
+    {
+      "name": "products",
+      "displayName": "Products",
+      "description": "Product catalog and inventory",
+      "roles": ["admin", "manager"],
+      "permissions": {
+        "read": ["admin", "manager", "user", "guest"],
+        "write": ["admin", "manager"],
+        "delete": ["admin"]
+      },
+      "api": {
+        "baseUrl": "/api/v1",
+        "endpoints": {
+          "list": "/products",
+          "create": "/products",
+          "read": "/products/{id}",
+          "update": "/products/{id}",
+          "delete": "/products/{id}",
+          "search": "/products/search"
+        },
+        "pagination": {
+          "defaultLimit": 20,
+          "maxLimit": 100
+        }
+      },
+      "ui": {
+        "icon": "inventory",
+        "color": "green",
+        "order": 2,
+        "group": "Product Management",
+        "showInMenu": true
+      },
+      "fields": {
+        "id": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "text",
+            "label": "Product ID",
+            "readonly": true,
+            "hidden": true
+          }
+        },
+        "name": {
+          "validation": {
+            "required": true,
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "ui": {
+            "type": "text",
+            "label": "Product Name",
+            "placeholder": "Enter product name",
+            "order": 1
+          },
+          "i18n": {
+            "en": {
+              "label": "Product Name",
+              "placeholder": "Enter product name"
+            },
+            "es": {
+              "label": "Nombre del Producto",
+              "placeholder": "Ingresa el nombre del producto"
+            }
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "lorem.sentence"
+          }
+        },
+        "description": {
+          "validation": {
+            "required": false,
+            "maxLength": 1000
+          },
+          "ui": {
+            "type": "textarea",
+            "label": "Description",
+            "placeholder": "Enter product description",
+            "rows": 4,
+            "order": 2
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "lorem.paragraph"
+          }
+        },
+        "price": {
+          "validation": {
+            "required": true,
+            "min": 0.01,
+            "max": 999999.99
+          },
+          "ui": {
+            "type": "number",
+            "label": "Price",
+            "placeholder": "0.00",
+            "step": 0.01,
+            "order": 3
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "datatype.float"
+          }
+        },
+        "stock_quantity": {
+          "validation": {
+            "required": true,
+            "min": 0
+          },
+          "ui": {
+            "type": "number",
+            "label": "Stock Quantity",
+            "placeholder": "0",
+            "order": 4
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "datatype.number"
+          }
+        },
+        "category_id": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "select",
+            "label": "Category",
+            "options": [
+              {"value": "1", "label": "Electronics"},
+              {"value": "2", "label": "Clothing"},
+              {"value": "3", "label": "Books"},
+              {"value": "4", "label": "Home & Garden"}
+            ],
+            "order": 5
+          },
+          "relation": {
+            "type": "many-to-one",
+            "targetTable": "categories",
+            "targetField": "id",
+            "displayField": "name"
+          },
+          "seed": {
+            "type": "random",
+            "value": "1"
+          }
+        },
+        "is_active": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "checkbox",
+            "label": "Active Product",
+            "order": 6
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "datatype.boolean"
+          }
+        },
+        "created_at": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "datetime",
+            "label": "Created At",
+            "readonly": true,
+            "hidden": true
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "date.past"
+          }
+        },
+        "updated_at": {
+          "validation": {
+            "required": true
+          },
+          "ui": {
+            "type": "datetime",
+            "label": "Updated At",
+            "readonly": true,
+            "hidden": true
+          },
+          "seed": {
+            "type": "faker",
+            "fakerType": "date.recent"
+          }
+        }
+      },
+      "seed": {
+        "count": 100,
+        "enabled": true
+      }
+    }
+  ]
+}
